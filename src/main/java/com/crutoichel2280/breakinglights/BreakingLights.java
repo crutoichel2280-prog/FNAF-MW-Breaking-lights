@@ -1,6 +1,8 @@
 package com.crutoichel2280.breakinglights;
 
+import com.crutoichel2280.breakinglights.event.BreakingLightsEvents;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Main entry point for the FNAF MW - Breaking Lights addon.
@@ -10,6 +12,7 @@ public final class BreakingLights {
     public static final String MOD_ID = "breaking_lights";
 
     public BreakingLights() {
-        // Event handlers and addon initialization will be registered here.
+        NeoForge.EVENT_BUS.addListener(BreakingLightsEvents::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(BreakingLightsEvents::onRightClickBlock);
     }
 }

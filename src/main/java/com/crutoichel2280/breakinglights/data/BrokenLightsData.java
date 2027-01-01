@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +37,7 @@ public final class BrokenLightsData extends SavedData {
 
     public static BrokenLightsData load(CompoundTag tag, HolderLookup.Provider registries) {
         BrokenLightsData data = new BrokenLightsData();
-        ListTag lights = tag.getList(TAG_LIGHTS, CompoundTag.TAG_COMPOUND);
+        ListTag lights = tag.getList(TAG_LIGHTS, Tag.TAG_COMPOUND);
 
         for (int i = 0; i < lights.size(); i++) {
             CompoundTag lightTag = lights.getCompound(i);

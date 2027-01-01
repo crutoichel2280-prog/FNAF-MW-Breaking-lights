@@ -14,11 +14,11 @@ A NeoForge addon mod for Five Nights at Freddy's: Management Wanted.
 - Broken Elevator Light positions are stored in per-dimension `SavedData`.
 - Broken state survives world saves, server restarts, and rejoining a world.
 - Lights that were on when marked broken flicker at randomized intervals.
-- Sneak + right-click with the original Fazwrench repairs a broken Elevator Light.
+- Sneak + right-click with the original Fazwrench toggles an Elevator Light between normal and broken/flickering states; the same action repairs it.
 - Repair restores the original `LIT` and `POWERED` block-state values.
 - Flicker processing only checks already-loaded chunks.
 
-The damage-state API is `BrokenLightsData.markBroken(ServerLevel, BlockPos)`. For isolated testing, operators can use `/breakinglights debug_break <x> <y> <z>` while targeting an Elevator Light. The command requires permission level 2. An automatic gameplay damage trigger has not been connected.
+Use the original Fazwrench while sneaking and right-click an Elevator Light to break it and start flickering. Repeat the same interaction to repair it. Each successful toggle consumes Fazwrench durability. For isolated testing, operators can also use `/breakinglights debug_break <x> <y> <z>`; the command requires permission level 2.
 
 ## Original mod API inspection
 

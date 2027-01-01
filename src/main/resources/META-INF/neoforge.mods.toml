@@ -22,3 +22,10 @@ type="required"
 versionRange="[1.21.1,1.22)"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.breaking_lights]]
+modId="fnafmw"
+type="required"
+versionRange="[1.0.0-snapshot-2,)"
+ordering="AFTER"
+side="BOTH"

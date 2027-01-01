@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="breaking_lights"
+version="0.1.0"
+displayName="FNAF MW - Breaking Lights"
+authors="crutoichel2280-prog"
+description='''An addon for Five Nights at Freddy's: Management Wanted.'''
+
+[[dependencies.breaking_lights]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.269,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.breaking_lights]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"

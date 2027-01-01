@@ -20,6 +20,12 @@ repositories {
     mavenCentral()
 }
 
+dependencies {
+    // Place the original FNAF: Management Wanted JAR in libs/.
+    // It is intentionally not committed to this repository.
+    compileOnly files('libs/fnafmw-alpha-1.0.0-snapshot-2.jar')
+}
+
 neoForge {
     version = project.neo_version
 

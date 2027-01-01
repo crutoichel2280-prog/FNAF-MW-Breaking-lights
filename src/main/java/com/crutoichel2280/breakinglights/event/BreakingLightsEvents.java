@@ -23,6 +23,10 @@ public final class BreakingLightsEvents {
         }
     }
 
+    /**
+     * Sneak + right-click with the original Fazwrench toggles an Elevator
+     * Light between its normal state and the persistent flickering state.
+     */
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getLevel() instanceof ServerLevel serverLevel)) {
             return;
@@ -41,7 +45,15 @@ public final class BreakingLightsEvents {
             return;
         }
 
-        if (BrokenLightsData.get(serverLevel).repair(serverLevel, event.getPos())) {
+        BrokenLightsData data = BrokenLightsData.get(serverLevel);
+        boolean changed;
+        if (data.isBroken(event.getPos())) {
+            changed = data.repair(serverLevel, event.getPos());
+        } else {
+            changed = data.markBroken(serverLevel, event.getPos());
+        }
+
+        if (changed) {
             FazwrenchItem.consumeDurability(held, event.getEntity(), event.getHand());
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);

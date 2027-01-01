@@ -18,7 +18,7 @@ A NeoForge addon mod for Five Nights at Freddy's: Management Wanted.
 - Repair restores the original `LIT` and `POWERED` block-state values.
 - Flicker processing only checks already-loaded chunks.
 
-The damage-state API is `BrokenLightsData.markBroken(ServerLevel, BlockPos)`. A gameplay trigger for that API has not been connected yet.
+The damage-state API is `BrokenLightsData.markBroken(ServerLevel, BlockPos)`. For isolated testing, operators can use `/breakinglights debug_break <x> <y> <z>` while targeting an Elevator Light. The command requires permission level 2. An automatic gameplay damage trigger has not been connected.
 
 ## Original mod API inspection
 
@@ -41,7 +41,17 @@ Create a `libs` folder in the project root and copy your legally obtained origin
 
 `libs/fnafmw-alpha-1.0.0-snapshot-2.jar`
 
-The Gradle build uses that file as a compile-only dependency. The original mod must also be installed in the Minecraft instance used to run the addon.
+The Gradle build uses that file for compilation and the development runtime. The original mod and all of its required dependencies must also be installed in the Minecraft instance used to run the addon.
+
+## Build
+
+On Windows, run the following from the project root in PowerShell:
+
+```powershell
+.\\gradlew.bat build
+```
+
+The built addon JAR will be in `build/libs/`.
 
 ## Development status
 

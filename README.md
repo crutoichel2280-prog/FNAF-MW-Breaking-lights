@@ -9,12 +9,16 @@ A NeoForge addon mod for Five Nights at Freddy's: Management Wanted.
 - Java: 21
 - Original mod dependency: FNAF: Management Wanted Public Alpha 1.0.0-snapshot-2
 
-## Planned feature
+## Current implementation
 
-- A damaged Elevator Light flickers at random intervals.
-- Damage persists after leaving and rejoining the world.
-- Crouch and right-click the block while holding the Fazwrench to repair it.
-- The light returns to its normal state after repair.
+- Broken Elevator Light positions are stored in per-dimension `SavedData`.
+- Broken state survives world saves, server restarts, and rejoining a world.
+- Lights that were on when marked broken flicker at randomized intervals.
+- Sneak + right-click with the original Fazwrench repairs a broken Elevator Light.
+- Repair restores the original `LIT` and `POWERED` block-state values.
+- Flicker processing only checks already-loaded chunks.
+
+The damage-state API is `BrokenLightsData.markBroken(ServerLevel, BlockPos)`. A gameplay trigger for that API has not been connected yet.
 
 ## Original mod API inspection
 
@@ -41,4 +45,4 @@ The Gradle build uses that file as a compile-only dependency. The original mod m
 
 ## Development status
 
-Project skeleton and original-mod API inspection are complete. Runtime behavior and build compatibility still need to be implemented and tested.
+Project skeleton and the persistent damaged-light lifecycle are implemented. The gameplay damage trigger, Gradle wrapper, compilation, and in-game compatibility testing remain outstanding.

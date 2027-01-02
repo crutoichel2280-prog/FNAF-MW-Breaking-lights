@@ -11,6 +11,7 @@ public final class BreakingLights {
 
     public BreakingLights() {
         NeoForge.EVENT_BUS.addListener(BreakingLightsEvents::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(BreakingLightsEvents::onLeftClickBlock);
         NeoForge.EVENT_BUS.addListener(BreakingLightsEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(BreakingLightsCommands::register);
     }

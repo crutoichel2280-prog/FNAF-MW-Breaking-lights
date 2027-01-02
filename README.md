@@ -13,10 +13,11 @@ A NeoForge addon for Five Nights at Freddy's: Management Wanted.
 
 - Broken Elevator Light positions are stored in per-dimension SavedData.
 - Broken state and each light's selected malfunction mode survive world saves and restarts.
-- Press **B** to open the Breaking Lights Control Panel. The key can be rebound in Minecraft's Controls menu.
-- Choose one of four modes. The selection is sent to the server and applies to the next Elevator Light you interact with.
-- Sneak + right-click an Elevator Light with the original Fazwrench to apply the selected mode.
-- Sneak + right-click an already broken light with the Fazwrench to repair it.
+- Left-click an Elevator Light to select that exact lamp. The click is intercepted, so it does not break the block.
+- Press **B** to open the Breaking Lights Control Panel for the selected lamp. The key can be rebound in Minecraft's Controls menu.
+- Choose one of four modes. The selected mode is sent with that lamp's block position and applied only to that lamp.
+- Selecting a mode starts the malfunction immediately. Selecting another mode for an already broken lamp changes only that lamp's malfunction.
+- Sneak + right-click an already broken light with the original Fazwrench to repair it.
 - Repair restores the original LIT and POWERED block-state values.
 - Flicker processing only checks already-loaded chunks.
 
@@ -28,8 +29,6 @@ A NeoForge addon for Five Nights at Freddy's: Management Wanted.
 | Slow flicker | Longer, irregular on/off intervals |
 | Rapid flicker | Short, rapid on/off intervals |
 | Complete outage | Light remains off until repaired |
-
-The menu currently remembers the selected mode for the current client session; the server also stores the selection on the player while connected. Individual broken-light modes are saved with the world.
 
 Operators can use /breakinglights debug_break <x> <y> <z> to test the default flicker mode; the command requires permission level 2.
 
@@ -65,4 +64,4 @@ The built addon JAR will be in build/libs/.
 
 ## Development status
 
-The B-key menu, mode-selection payload, server-side selection storage, and per-light malfunction modes have been added. Build and in-game testing of this new stage are still required.
+Per-lamp selection and server-side validation are implemented in the source. This stage still needs a fresh build and in-game testing.

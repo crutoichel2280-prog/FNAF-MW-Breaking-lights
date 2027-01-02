@@ -4,6 +4,7 @@ import com.crutoichel2280.breakinglights.network.SelectModePayload;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -15,14 +16,11 @@ public final class BreakingLightsScreen extends Screen {
             "Полное отключение"
     };
 
-    private static int selectedMode = 0;
+    private final BlockPos targetPos;
 
-    public BreakingLightsScreen() {
+    public BreakingLightsScreen(BlockPos targetPos) {
         super(Component.translatable("screen.breaking_lights.title"));
-    }
-
-    public static int getSelectedMode() {
-        return selectedMode;
+        this.targetPos = targetPos.immutable();
     }
 
     @Override
@@ -34,17 +32,16 @@ public final class BreakingLightsScreen extends Screen {
         for (int i = 0; i < MODES.length; i++) {
             final int mode = i;
             this.addRenderableWidget(Button.builder(
-                    Component.literal((selectedMode == i ? "» " : "") + (i + 1) + ". " + MODES[i]),
+                    Component.literal((i + 1) + ". " + MODES[i]),
                     button -> {
-                        selectedMode = mode;
-                        PacketDistributor.sendToServer(new SelectModePayload(mode));
-                        this.rebuildWidgets();
+                        PacketDistributor.sendToServer(new SelectModePayload(this.targetPos, mode));
+                        this.onClose();
                     }
             ).bounds(left, top + i * 27, buttonWidth, 22).build());
         }
 
         this.addRenderableWidget(Button.builder(
-                Component.translatable("gui.done"),
+                Component.translatable("gui.cancel"),
                 button -> this.onClose()
         ).bounds(left, top + MODES.length * 27 + 8, buttonWidth, 22).build());
     }
@@ -55,7 +52,8 @@ public final class BreakingLightsScreen extends Screen {
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, this.height / 2 - 91, 0xF0C879);
         graphics.drawCenteredString(this.font,
-                Component.translatable("screen.breaking_lights.hint"),
+                Component.literal("Выбрана лампа: " + targetPos.getX() + ", "
+                        + targetPos.getY() + ", " + targetPos.getZ()),
                 this.width / 2, this.height / 2 - 72, 0xB8C5D1);
     }
 

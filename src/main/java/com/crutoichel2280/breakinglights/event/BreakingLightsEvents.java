@@ -10,10 +10,9 @@ import net.ovdr.fnafmw.registry.MWBlocks;
 import net.ovdr.fnafmw.registry.MWItems;
 import net.ovdr.fnafmw.level.item.FazwrenchItem;
 
-/**
- * Server-side hooks for the damaged-light lifecycle.
- */
 public final class BreakingLightsEvents {
+    private static final String SELECTED_MODE_TAG = "breaking_lights_selected_mode";
+
     private BreakingLightsEvents() {
     }
 
@@ -23,34 +22,22 @@ public final class BreakingLightsEvents {
         }
     }
 
-    /**
-     * Sneak + right-click with the original Fazwrench toggles an Elevator
-     * Light between its normal state and the persistent flickering state.
-     */
+    /** Sneak + right-click with Fazwrench applies the selected mode or repairs the light. */
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (!(event.getLevel() instanceof ServerLevel serverLevel)) {
-            return;
-        }
-
-        if (!event.getEntity().isCrouching()) {
-            return;
-        }
+        if (!(event.getLevel() instanceof ServerLevel serverLevel)) return;
+        if (!event.getEntity().isCrouching()) return;
 
         ItemStack held = event.getEntity().getItemInHand(event.getHand());
-        if (!held.is(MWItems.FAZWRENCH.get())) {
-            return;
-        }
-
-        if (!serverLevel.getBlockState(event.getPos()).is(MWBlocks.ELEVATOR_LIGHT.get())) {
-            return;
-        }
+        if (!held.is(MWItems.FAZWRENCH.get())) return;
+        if (!serverLevel.getBlockState(event.getPos()).is(MWBlocks.ELEVATOR_LIGHT.get())) return;
 
         BrokenLightsData data = BrokenLightsData.get(serverLevel);
         boolean changed;
         if (data.isBroken(event.getPos())) {
             changed = data.repair(serverLevel, event.getPos());
         } else {
-            changed = data.markBroken(serverLevel, event.getPos());
+            int mode = event.getEntity().getPersistentData().getInt(SELECTED_MODE_TAG);
+            changed = data.markBroken(serverLevel, event.getPos(), mode);
         }
 
         if (changed) {

@@ -1,15 +1,17 @@
 package com.crutoichel2280.breakinglights.client;
 
+import com.crutoichel2280.breakinglights.network.SelectModePayload;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class BreakingLightsScreen extends Screen {
     private static final String[] MODES = {
             "Нестабильное освещение",
-            "Постепенное затухание",
-            "Прерывистая работа",
+            "Медленное мигание",
+            "Быстрое мигание",
             "Полное отключение"
     };
 
@@ -25,7 +27,7 @@ public final class BreakingLightsScreen extends Screen {
 
     @Override
     protected void init() {
-        int buttonWidth = 240;
+        int buttonWidth = 260;
         int left = (this.width - buttonWidth) / 2;
         int top = this.height / 2 - 54;
 
@@ -35,6 +37,7 @@ public final class BreakingLightsScreen extends Screen {
                     Component.literal((selectedMode == i ? "» " : "") + (i + 1) + ". " + MODES[i]),
                     button -> {
                         selectedMode = mode;
+                        PacketDistributor.sendToServer(new SelectModePayload(mode));
                         this.rebuildWidgets();
                     }
             ).bounds(left, top + i * 27, buttonWidth, 22).build());
@@ -51,13 +54,9 @@ public final class BreakingLightsScreen extends Screen {
         this.renderBackground(graphics, mouseX, mouseY, partialTick);
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, this.height / 2 - 91, 0xF0C879);
-        graphics.drawCenteredString(
-                this.font,
+        graphics.drawCenteredString(this.font,
                 Component.translatable("screen.breaking_lights.hint"),
-                this.width / 2,
-                this.height / 2 - 72,
-                0xB8C5D1
-        );
+                this.width / 2, this.height / 2 - 72, 0xB8C5D1);
     }
 
     @Override

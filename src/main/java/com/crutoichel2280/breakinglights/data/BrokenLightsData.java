@@ -68,6 +68,36 @@ public final class BrokenLightsData extends SavedData {
         return true;
     }
 
+    /**
+     * Assigns a mode to one selected light. If it is already broken, only that
+     * light's malfunction mode and next flicker time are changed.
+     */
+    public boolean setMode(ServerLevel level, BlockPos pos, int mode) {
+        if (mode < 0 || mode > 3) return false;
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(MWBlocks.ELEVATOR_LIGHT.get())) return false;
+
+        BrokenLight existing = brokenLights.get(pos.asLong());
+        if (existing == null) {
+            return markBroken(level, pos, mode);
+        }
+
+        existing.mode = mode;
+        if (mode == 3) {
+            if (state.hasProperty(BaseLightBlock.LIT) && state.getValue(BaseLightBlock.LIT)) {
+                level.setBlock(pos, state.setValue(BaseLightBlock.LIT, false), 3);
+            }
+            existing.nextFlipAt = Long.MAX_VALUE;
+        } else if (existing.originalLit) {
+            existing.nextFlipAt = level.getGameTime() + nextInterval(level, mode);
+        } else {
+            existing.nextFlipAt = Long.MAX_VALUE;
+        }
+
+        setDirty();
+        return true;
+    }
+
     public boolean isBroken(BlockPos pos) {
         return brokenLights.containsKey(pos.asLong());
     }
@@ -116,9 +146,9 @@ public final class BrokenLightsData extends SavedData {
 
     private static int nextInterval(ServerLevel level, int mode) {
         return switch (mode) {
-            case 1 -> 12 + level.random.nextInt(17); // slow, irregular cycle
-            case 2 -> 3 + level.random.nextInt(4);   // rapid cycle
-            default -> 2 + level.random.nextInt(9);  // random flicker
+            case 1 -> 12 + level.random.nextInt(17);
+            case 2 -> 3 + level.random.nextInt(4);
+            default -> 2 + level.random.nextInt(9);
         };
     }
 
@@ -141,7 +171,7 @@ public final class BrokenLightsData extends SavedData {
     private static final class BrokenLight {
         private final boolean originalLit;
         private final boolean originalPowered;
-        private final int mode;
+        private int mode;
         private long nextFlipAt;
 
         private BrokenLight(boolean originalLit, boolean originalPowered, int mode, long nextFlipAt) {

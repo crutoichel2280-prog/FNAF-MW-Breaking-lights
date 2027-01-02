@@ -11,8 +11,6 @@ import net.ovdr.fnafmw.registry.MWItems;
 import net.ovdr.fnafmw.level.item.FazwrenchItem;
 
 public final class BreakingLightsEvents {
-    private static final String SELECTED_MODE_TAG = "breaking_lights_selected_mode";
-
     private BreakingLightsEvents() {
     }
 
@@ -22,7 +20,14 @@ public final class BreakingLightsEvents {
         }
     }
 
-    /** Sneak + right-click with Fazwrench applies the selected mode or repairs the light. */
+    /** Left-clicking an Elevator Light selects it and must not break the block. */
+    public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+        if (!(event.getLevel() instanceof ServerLevel serverLevel)) return;
+        if (!serverLevel.getBlockState(event.getPos()).is(MWBlocks.ELEVATOR_LIGHT.get())) return;
+        event.setCanceled(true);
+    }
+
+    /** Sneak + right-click with Fazwrench repairs an already broken light. */
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (!(event.getLevel() instanceof ServerLevel serverLevel)) return;
         if (!event.getEntity().isCrouching()) return;
@@ -32,15 +37,7 @@ public final class BreakingLightsEvents {
         if (!serverLevel.getBlockState(event.getPos()).is(MWBlocks.ELEVATOR_LIGHT.get())) return;
 
         BrokenLightsData data = BrokenLightsData.get(serverLevel);
-        boolean changed;
-        if (data.isBroken(event.getPos())) {
-            changed = data.repair(serverLevel, event.getPos());
-        } else {
-            int mode = event.getEntity().getPersistentData().getInt(SELECTED_MODE_TAG);
-            changed = data.markBroken(serverLevel, event.getPos(), mode);
-        }
-
-        if (changed) {
+        if (data.repair(serverLevel, event.getPos())) {
             FazwrenchItem.consumeDurability(held, event.getEntity(), event.getHand());
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);
